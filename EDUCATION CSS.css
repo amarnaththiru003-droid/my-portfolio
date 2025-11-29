@@ -1,0 +1,206 @@
+*EDUCATION CSS*
+/* Import Google Fonts for elegant typography */
+/* @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Montserrat:wght@300;400;700&display=swap'); */
+
+/* CSS Variables for easy theme management */
+:root {
+    --dark-background: #000;
+    --card-background: #1a1a1a;
+    --text-color: #fff;
+    --accent-color: #fff;
+    --percentage-fill: #fff;
+}
+
+/* Base Styles */
+body {
+    background-color: var(--dark-background);
+    color: var(--text-color);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Header/Title Styles */
+.header {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+
+.right {
+    font-size: 40px;
+    margin-left: 10px;
+    color: white;
+    margin-top: 5px;
+    transition: transform 0.5s ease;
+}
+
+.right:hover {
+    transform: rotate(60deg);
+}
+
+.header::after {
+    margin-left: 10px;
+    font-size: 3rem;
+    vertical-align: middle;
+}
+
+/* Layout Container */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Card Styles */
+.card {
+    /* Gradient for the card background */
+    background: linear-gradient(to top, #333 0%, #1a1a1a 100%);
+    border-radius: 25px;
+    width: 300px;
+    min-height: 450px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    clip-path: polygon(34% 45% 42% at 51% 28%);
+    text-align: center;
+    position: relative;
+    /* This overflow hide is key to prevent the bottom curve from creating scrollbars */
+    overflow: hidden;
+}
+
+/* Pseudo-element for the distinctive rounded bottom curve */
+.card::before {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    /* Adjust to control the depth of the curve */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 120px;
+    background-color: var(--dark-background);
+    /* Creates the rounded, cutout look */
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    z-index: 0;
+}
+
+.card-content {
+    flex-grow: 1;
+    z-index: 1;
+    /* Keep content above the pseudo-element curve */
+}
+
+.description {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    padding: 25px;
+    text-align: center;
+    font-weight: 300;
+}
+
+/* Progress Circle Container */
+.progress-circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+}
+
+/* The actual ring with the conic-gradient fill */
+.outer-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 0 8px #000;
+    transform: rotate(-90deg);
+    /* Start the circle from the top */
+    /* This will be overwritten by the specific percentage classes below */
+    background: conic-gradient(var(--percentage-fill) 0deg, #333 0deg);
+}
+
+/* Inner circle to mask the center of the ring */
+.inner-circle {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 10px;
+    left: 10px;
+    background-color: #000;
+    border-radius: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(360deg);
+    /* Rotate back the percentage text */
+}
+
+.percentage {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.level {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 700;
+    /* padding-top: 50px; */
+    margin-top: 20px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 10;
+    /* Ensures text is always visible over the curve */
+}
+
+/* --- Percentage Specific Styles (3.6 degrees per percentage point) --- */
+.p60 .outer-circle {
+    --degree: calc(60 * 3.6deg);
+    background: conic-gradient(var(--percentage-fill) var(--degree), #333 var(--degree));
+}
+
+.p70 .outer-circle {
+    --degree: calc(70 * 3.6deg);
+    background: conic-gradient(var(--percentage-fill) var(--degree), #333 var(--degree));
+}
+
+.p85 .outer-circle {
+    --degree: calc(85 * 3.6deg);
+    background: conic-gradient(var(--percentage-fill) var(--degree), #333 var(--degree));
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 1000px) {
+    .container {
+        gap: 20px;
+    }
+
+    .card {
+        width: 45%;
+        /* Two cards per row */
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 700px) {
+    .card {
+        width: 80%;
+        /* Single column view */
+        margin-bottom: 40px;
+    }
+}

@@ -1,0 +1,143 @@
+*PROJECT CSS* * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(7, 7, 25);
+    font-family: "Poppins", sans-serif;
+}
+
+.display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.display>h1 {
+    color: white;
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+.right {
+    font-size: 40px;
+    margin-left: 10px;
+    color: white;
+    transition: transform 0.5s ease;
+}
+
+.right:hover {
+    transform: rotate(60deg);
+}
+
+.head>h1 {
+    margin-top: 30px;
+    font-weight: bolder;
+    font-size: 80px;
+    color: white;
+    text-align: center;
+    border: 2px solid white;
+    padding: 10px;
+}
+
+.head>h1 span {
+    color: gray;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.photo-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+
+.photo-item img {
+    display: block;
+    width: 200px;
+    height: 320px;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+
+.photo-item:hover img {
+    transform: scale(1.05);
+    opacity: 0.6;
+}
+
+/* Fade + Slide Up Animation */
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.photo-item p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    margin: auto;
+    text-align: center;
+    color: white;
+    font-size: 1.5rem;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    /* pointer-events: none; */
+}
+
+.photo-item:hover p {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+/* Responsive */
+@media only screen and (max-width: 600px) {
+    .head>h1 {
+        font-size: 40px;
+    }
+
+    .display>h1 {
+        font-size: 1.8rem;
+    }
+
+    .right {
+        font-size: 30px;
+    }
+
+    .photo-item img {
+        width: 100%;
+        height: auto;
+    }
+
+    .photos {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .photo-item p {
+        font-size: 1.2rem;
+    }
+}

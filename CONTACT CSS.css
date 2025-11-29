@@ -1,0 +1,385 @@
+*CONTACT CSS*:root {
+    --bg-color: #000;
+    --container-bg: linear-gradient(135deg, rgba(0, 128, 128, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+    --border-color: #00FFFF;
+    /* Bright cyan for the border */
+    --text-color: #E0E0E0;
+    --placeholder-color: #A0A0A0;
+    --input-bg: #1a1a1a;
+    --input-border: #333;
+    --send-button-bg: #007BFF;
+    /* A default blue for the send button if not gradient */
+    --send-button-gradient: linear-gradient(90deg, #00C0FF 0%, #00FF99 100%);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-color);
+    /* min-height: 100vh; */
+    overflow: hidden;
+    /* Prevent scrollbar if clip-path goes slightly off screen */
+}
+
+.contact-container {
+    background: var(--container-bg);
+    border: 1px solid var(--border-color);
+    width: 800px;
+    height: 300px;
+    padding: 40px;
+    margin: auto;
+    /* margin-top: 90px; */
+    margin-top: 20px;
+    position: relative;
+    /* --- CLIP-PATH FOR THE ANGLED CONTAINER --- */
+    /* This creates the top-left and bottom-right angled cuts */
+    clip-path: polygon(0% 10%,
+            /* Top-left: Start 10% down */
+            15% 0%,
+            /* Top-left: Angle in from 10% right */
+            100% 0%,
+            /* Top-right: Straight across */
+            100% 95%,
+            /* Bottom-right: Straight down to 90% */
+            85% 100%,
+            /* Bottom-right: Angle in from 90% right */
+            0% 100%
+            /* Bottom-left: Straight across */
+        );
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    /* Subtle glow */
+    /* filter: drop-shadow(0 0 1px var(--border-color)); */
+    border: 1px solid #00FFFF;
+
+}
+
+
+.contact-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.contact-description {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 90%;
+    /* Keep description from being too wide */
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    /* Stretch items to fill height if content differs */
+}
+
+.form-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    padding: 15px 20px;
+    color: var(--text-color);
+    font-size: 1rem;
+    border-radius: 5px;
+    /* Slight roundness for inputs */
+    outline: none;
+    flex-grow: 1;
+    /* Allows inputs to take available space */
+}
+
+.form-input::placeholder {
+    color: var(--placeholder-color);
+    opacity: 0.8;
+    /* Slightly transparent placeholder */
+}
+
+.form-input:focus {
+    border-color: var(--border-color);
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.email-input {
+    flex-basis: 40%;
+    /* Give email input a defined base width */
+    max-width: 250px;
+    /* Optional: cap its max width */
+}
+
+.message-group {
+    display: flex;
+    flex-grow: 1;
+    /* Allows message group to take remaining space */
+    border: 1px solid var(--input-border);
+    /* Border around the group */
+    border-radius: 5px;
+    background-color: var(--input-bg);
+}
+
+.message-input {
+    border: none;
+    /* Remove individual border as group has one */
+    background: none;
+    /* Transparent background */
+    padding: 15px 20px;
+    flex-grow: 1;
+    font-size: 1rem;
+    color: var(--text-color);
+    outline: none;
+}
+
+/* Ensure the message input's placeholder color is consistent */
+.message-input::placeholder {
+    color: var(--placeholder-color);
+    opacity: 0.8;
+}
+
+
+.send-button {
+    background: var(--send-button-gradient);
+    border: none;
+    border-radius: 0 5px 5px 0;
+    /* Only round right corners */
+    padding: 0 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    /* Ensure button has some width */
+    transition: background-color 0.3s ease;
+}
+
+.send-button:hover {
+    filter: brightness(1.2);
+    /* Slightly brighten on hover */
+}
+
+.send-icon {
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    /* Subtle glow for the icon */
+}
+
+.head>h1 {
+    text-align: center;
+    padding-left: 600px;
+    padding-top: 50px;
+    color: white;
+}
+
+.right {
+    font-size: 40px;
+    margin-top: 5px;
+    margin-left: 10px;
+    margin-top: 55px;
+    color: white;
+    transition: transform 0.5s ease;
+
+}
+
+.right:hover {
+    transform: rotate(60deg);
+    animation-name: bounce;
+}
+
+/* --- Responsive Footer Styles --- */
+
+/* Base footer layout (already present but improved) */
+.foot {
+    background-color: rgb(7, 7, 25);
+    padding: 40px 100px;
+    color: #fff;
+}
+
+.foot .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* Footer columns */
+.footer-left,
+.footer-middle,
+.footer-right {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-left h2 span {
+    color: #00ffff;
+}
+
+.footer-middle p,
+.footer-right p {
+    font-size: 16px;
+    color: #ccc;
+    margin: 10px 0;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.footer-middle p:hover,
+.footer-right p:hover {
+    color: #00ffff;
+}
+
+/* --- Responsive Design --- */
+
+/* Tablets and medium screens */
+@media (max-width: 992px) {
+    .foot {
+        padding: 30px 60px;
+    }
+
+    .foot .head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .footer-left,
+    .footer-middle,
+    .footer-right {
+        width: 100%;
+        text-align: left;
+    }
+
+    .footer-left h2 {
+        font-size: 28px;
+    }
+}
+
+/* Small screens (phones) */
+@media (max-width: 600px) {
+    .foot {
+        padding: 25px 30px;
+    }
+
+    .footer-left h2 {
+        font-size: 24px;
+    }
+
+    .footer-left p,
+    .footer-middle p,
+    .footer-right p {
+        font-size: 14px;
+    }
+
+    .footer-right i {
+        font-size: 24px !important;
+        margin-right: 10px;
+    }
+
+    .footer-left,
+    .footer-middle,
+    .footer-right {
+        text-align: left;
+    }
+
+    .foot .head {
+        gap: 20px;
+    }
+}
+
+/* Extra small devices (under 400px) */
+@media (max-width: 400px) {
+    .foot {
+        padding: 20px;
+        height: 900px;
+    }
+
+    .footer-left h2 {
+        font-size: 20px;
+    }
+
+    .footer-left p {
+        font-size: 13px;
+    }
+
+    .footer-right i {
+        font-size: 20px !important;
+    }
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 850px) {
+    .contact-container {
+        width: 90%;
+        padding: 30px;
+    }
+
+    .contact-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-group {
+        flex-direction: column;
+        /* Stack inputs vertically */
+        gap: 15px;
+    }
+
+    .email-input,
+    .message-group {
+        width: 100%;
+        max-width: none;
+        /* Remove max-width on smaller screens */
+    }
+
+    .send-button {
+        border-radius: 5px;
+        /* Round all corners when stacked */
+        padding: 12px 20px;
+        /* Adjust padding */
+    }
+
+    .message-group {
+        border-radius: 5px;
+        /* Ensure the message group also has fully rounded corners */
+    }
+}
+
+@media (max-width: 400px) {
+    .contact-container {
+        padding: 20px;
+        height: 350px;
+    }
+
+    .contact-title {
+        font-size: 1.8rem;
+    }
+
+    .contact-description {
+        font-size: 0.9rem;
+    }
+
+    .form-input {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+
+    .send-button {
+        padding: 10px 15px;
+    }
+
+    .send-icon {
+        width: 20px;
+        height: 20px;
+    }
+}

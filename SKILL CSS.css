@@ -1,0 +1,283 @@
+*SKILL CSS* * {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(7, 7, 25);
+}
+
+
+.icons>h1 {
+    text-align: center;
+    padding-left: 465px;
+    color: white;
+}
+
+.right {
+    font-size: 40px;
+    margin-top: 5px;
+    margin-left: 10px;
+    color: white;
+}
+
+.right:hover {
+    transform: rotate(60deg);
+    animation-name: bounce;
+}
+
+
+/* --- 1. Variables and Overall Layout --- */
+:root {
+    --size: 250px;
+    --thickness: 15px;
+    --track-color: #333;
+    --html-c: #ff9800;
+    /* Orange */
+    --css-c: #00ceff;
+    /* Blue */
+    --java-c: #a020f0;
+    /* Purple */
+    --sass-c: #7a3d0b;
+    --sql-c: #207424;
+    --anim-speed: 0.8s;
+}
+
+/* body { background: black; color: white; font-family: sans-serif; }  */
+
+.chart-wrapper {
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    margin: 10px;
+    width: 500px;
+    /* Space for chart and labels */
+}
+
+.skill-chart-simple {
+    width: var(--size);
+    height: var(--size);
+    position: relative;
+    transform: rotate(-90deg);
+    /* Start at the top */
+    cursor: pointer;
+}
+
+/* --- 2. Ring Structure --- */
+
+.ring-track,
+.arc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.ring-track {
+    background: var(--track-color);
+    /* Full grey track */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-hole {
+    width: 88%;
+    height: 88%;
+    border-radius: 50%;
+    background: black;
+    /* Your inner background color */
+}
+
+.arc {
+    opacity: 0;
+    /* Hidden by default */
+    transition: opacity var(--anim-speed) ease-in-out;
+}
+
+/* --- 3. Defining Segments with Conic Gradient --- */
+
+/* JAVA (80%): 96 deg. Starts at 0, ends at 96 deg. */
+.java-arc {
+    background: conic-gradient(var(--java-c) 0deg 96deg,
+            transparent 96deg 360deg);
+}
+
+/* HTML (85%): 102 deg. Starts at 96 deg, ends at 198 deg (96 + 102). */
+.html-arc {
+    background: conic-gradient(transparent 0deg 96deg,
+            /* Gap for Java arc */
+            var(--html-c) 96deg 198deg,
+            transparent 198deg 360deg);
+}
+
+/* CSS (85%): 102 deg. Starts at 198 deg, ends at 300 deg (198 + 102). */
+.css-arc {
+    background: conic-gradient(transparent 0deg 198deg,
+            /* Gap for Java and HTML arcs */
+            var(--css-c) 198deg 300deg,
+            transparent 300deg 360deg
+            /* Remaining empty space (60 degrees) */
+        );
+}
+
+.sass-arc {
+    background: conic-gradient(transparent 0deg 300deg,
+            /* Transparent gap for other skills */
+            var(--sass-c) 300deg 360deg,
+            /* Sass arc fills the remaining 60 degrees */
+            transparent 360deg 360deg);
+}
+
+.sql-arc {
+    background: conic-gradient(transparent 0deg 250deg,
+            /* Gap for Java and HTML arcs */
+            var(--sql-c) 190deg 300deg,
+            transparent 300deg 360deg
+            /* Remaining empty space (60 degrees) */
+        );
+}
+
+/* --- 4. Hover Animation and Labels --- */
+
+/* Reveal Arcs on Hover */
+.skill-chart-simple:hover .arc {
+    opacity: 1;
+}
+
+/* Label Styling (Matching the video's side-by-side layout) */
+.skill-labels {
+    margin-left: 50px;
+}
+
+.skill-item {
+    font-size: 1.2em;
+    padding: 10px 0;
+    opacity: 0.5;
+    /* Subtle by default */
+    transition: opacity var(--anim-speed);
+}
+
+.skill-item span {
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.skill-chart-simple:hover+.skill-labels .skill-item {
+    opacity: 1;
+}
+
+/* --- New Variable and Arc Definition --- */
+
+/* --- New Arc for Sass (40% = 144 deg) --- */
+/* Define a new section of the ring, e.g., from 300 deg to 360 deg is empty, 
+       so we can place the Sass arc there (from 300 to 300 + 144 = 444, which wraps to 84 deg) 
+       To keep it simple, we'll just put it in the remaining 60 degree empty space (300 to 360) */
+
+
+/* Note: Since 40% (144 deg) is bigger than the remaining 60 deg, 
+       it will only fill the available space (300 to 360) unless we rework all arcs. 
+       For simplicity, we'll let it fill 60 degrees. */
+
+/* CSS for Text Label */
+
+/* The CSS for the .arc opacity transition remains, but we remove the 
+   .skill-chart-simple:hover .arc { opacity: 1; } rule. 
+   Opacity will now be controlled by JavaScript. */
+
+.html-label {
+    color: var(--html-c);
+}
+
+.css-label {
+    color: var(--css-c);
+}
+
+.java-label {
+    color: var(--java-c);
+}
+
+.sass-label {
+    color: var(--sass-c);
+}
+
+.sql-label {
+    color: var(--sql-c);
+}
+
+.overall {
+    display: flex;
+    gap: 60px;
+    margin-top: 100px;
+}
+
+.html>h1 span {
+    background-color: orange;
+    color: orange;
+    font-size: 30px;
+    border-radius: 50px;
+}
+
+.css>h1 span {
+    background-color: royalblue;
+    color: royalblue;
+    font-size: 30px;
+    border-radius: 50px;
+}
+
+
+.java>h1 span {
+    background-color: #a020f0;
+    color: #a020f0;
+    font-size: 30px;
+    border-radius: 50px;
+}
+
+
+.js>h1 span {
+    background-color: #7a3d0b;
+    color: #7a3d0b;
+    font-size: 30px;
+    border-radius: 50px;
+}
+
+.sql>h1 span {
+    background-color: #207424;
+    color: #207424;
+    font-size: 30px;
+    border-radius: 50px;
+}
+
+@media only screen and (min-width:300px) and (max-width:600px) {
+    .overall {
+        display: unset;
+    }
+
+    .chart-wrapper {
+        display: unset;
+    }
+
+}
+
+@media only screen and (min-width:600px) and (max-width:900px) {
+
+    .icons>h1 {
+        text-align: center;
+        padding-left: 300px;
+    }
+
+    .ring-track,
+    .arc {
+        margin-top: 220px;
+    }
+
+    .overall {
+        flex-direction: column;
+    }
+
+    .chart-wrapper {
+        flex-direction: column;
+    }
+
+}

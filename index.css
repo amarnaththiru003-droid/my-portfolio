@@ -1,0 +1,2027 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+video {
+  height: 100vh;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container-fluid {
+  width: 100%;
+}
+
+/* ======= HERO TEXT ======= */
+.container-fluid h1 {
+  font-size: 100px;
+  position: absolute;
+  left: 170px;
+  font-weight: bold;
+  top: 190px;
+  color: white;
+}
+
+.container-fluid h3 {
+  font-size: 60px;
+  position: absolute;
+  font-weight: bold;
+  left: 400px;
+  top: 320px;
+  color: white;
+}
+
+.container-fluid p {
+  font-size: 20px;
+  position: absolute;
+  left: 370px;
+  top: 410px;
+  width: 50%;
+  text-align: center;
+  color: white;
+}
+
+.container-fluid h1 span {
+  color: #1F7693;
+}
+
+/* ======= CUSTOM NAVBAR ======= */
+.custom-navbar {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  border-radius: 30px;
+  padding: 8px 20px;
+  z-index: 10;
+}
+
+.navbar-nav .nav-link {
+  padding: 8px 15px;
+  transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+  border-bottom: 2px solid #1F7693;
+}
+
+/* Bootstrap toggler color fix */
+.navbar-toggler {
+  border: none;
+}
+
+
+/* ======= SOCIAL SIDEBAR ======= */
+/* --- Global Setup --- */
+body {
+  background-color: #000;
+  margin: 0;
+  height: 100vh;
+  /* Optional: Adding a subtle starry background to match the image context */
+  background-image: radial-gradient(#ffffff22 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* --- Social Sidebar Container --- */
+.social-sidebar {
+  /* Existing positioning code */
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+
+  /* Content Layout */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+  padding: 30px 15px;
+
+  /* Visual Styling */
+  width: 70px;
+  height: 400px;
+  box-sizing: border-box;
+
+  /* 1. Dark Gradient Background */
+  background: linear-gradient(90deg,
+      rgba(30, 30, 30, 1) 0%,
+      rgba(10, 10, 10, 1) 100%);
+
+  /* 2. APPLY THE CLIP PATH (USING POLYGON APPROXIMATION) */
+  /* This uses many points to approximate the smooth curve on the right side.
+       It creates a curved-like effect without using cubic-bezier or elliptical functions. 
+    
+       The path follows:
+       Top-left (0% 0%) -> Top-right corner (approx 90% 0%)
+       -> Multiple points down the right edge (to fake the curve)
+       -> Bottom-right corner (approx 90% 100%) -> Bottom-left (0% 100%)
+    */
+
+  clip-path: polygon(0% 0%,
+      59% 0%,
+      92% 6%,
+      100% 10%,
+      100% 25%,
+      100% 50%,
+      100% 75%,
+      100% 90%,
+      60% 97%,
+      23% 100%,
+      0% 100%)
+}
+
+/* --- Icon Styles --- */
+.social-sidebar a {
+  color: white;
+  font-size: 2.2em;
+  text-decoration: none;
+  transition: transform 0.2s, color 0.2s;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.social-sidebar a:hover {
+  transform: scale(1.1);
+  color: #f0f0f0;
+}
+
+/* Custom style for the GitHub icon to match the circle in the image */
+
+
+/* .social-sidebar a {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 50px;
+  font-size: 18px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-sidebar a:hover {
+  background-color: #0077b6;
+  transform: translateX(5px);
+} */
+
+.button {
+  position: absolute;
+  top: 510px;
+  left: 630px;
+  padding: 5px;
+  width: 10%;
+  border: 2px solid white;
+}
+
+/* About Page CSS */
+
+marquee>h1 {
+  width: 100%;
+  font-size: 100px;
+  color: rgb(7, 7, 25);
+  text-shadow: -3px 0 white, 0 1px white, 6px 0 white, 0 -1px white;
+}
+
+.about {
+  display: flex;
+  gap: 5px;
+}
+
+.about>h1 {
+  text-align: center;
+  color: white;
+}
+
+.right {
+  font-size: 40px;
+  margin-top: 5px;
+  color: white;
+}
+
+.right:hover {
+  transform: rotate(60deg);
+}
+
+.image {
+  background-color: white;
+  height: 385px;
+  width: 625px;
+  margin-left: 20px;
+  border-radius: 20px;
+  margin-top: 50px;
+}
+
+.image>img {
+  margin-left: 1px;
+  margin-top: 3px;
+  border-radius: 20px;
+}
+
+.profile {
+  display: flex;
+  gap: 150px;
+}
+
+.about-me>h1 {
+  font-weight: 100px;
+  font-size: 50px;
+  padding-top: 50px;
+  color: white;
+}
+
+
+.ani {
+  display: flex;
+  width: 70%;
+}
+
+.ani>img {
+  margin-top: 60px;
+}
+
+.ani>h1 {
+  font-weight: 100px;
+  font-size: 50px;
+  padding-top: 50px;
+  color: white;
+}
+
+.about-me>p {
+  font-weight: 100px;
+  padding-top: 10px;
+  color: white;
+}
+
+.spiral-container {
+  position: relative;
+  /* Acts as the center point */
+  width: 200px;
+  height: 200px;
+}
+
+.spoke {
+  /* Position all spokes at the center */
+  position: absolute;
+  top: 5px;
+  left: 5px;
+
+  /* Size and Style of a single line/dot */
+  width: 100px;
+  /* Length of the line */
+  height: 2px;
+  /* Thickness of the line */
+  background: linear-gradient(to right, #00CFFF, #000);
+  /* Blue to Black gradient */
+  border-radius: 50%;
+  /* Makes the spokes look like rounded dots/lines */
+
+  /* Important: Move the rotation point to the edge of the line,
+     so they rotate like a clock hand around a hidden center. */
+  transform-origin: 0% 50%;
+}
+
+/* Example rotations - you'd need many more for the full effect */
+.spoke-1 {
+  transform: rotate(0deg);
+}
+
+.spoke-2 {
+  transform: rotate(5deg);
+}
+
+.spoke-3 {
+  transform: rotate(10deg);
+}
+
+.spoke-4 {
+  transform: rotate(15deg);
+}
+
+.spoke-5 {
+  transform: rotate(20deg);
+}
+
+.spoke-6 {
+  transform: rotate(25deg);
+}
+
+.spoke-7 {
+  transform: rotate(30deg);
+}
+
+.spoke-8 {
+  transform: rotate(35deg);
+}
+
+.spoke-9 {
+  transform: rotate(40deg);
+}
+
+.spoke-10 {
+  transform: rotate(45deg);
+}
+
+.spoke-11 {
+  transform: rotate(50deg);
+}
+
+.spoke-12 {
+  transform: rotate(55deg);
+}
+
+.spoke-13 {
+  transform: rotate(60deg);
+}
+
+.spoke-14 {
+  transform: rotate(65deg);
+}
+
+.spoke-15 {
+  transform: rotate(70deg);
+}
+
+.spoke-16 {
+  transform: rotate(75deg);
+}
+
+.spoke-17 {
+  transform: rotate(80deg);
+}
+
+.spoke-18 {
+  transform: rotate(85deg);
+}
+
+.spoke-19 {
+  transform: rotate(90deg);
+}
+
+.spoke-20 {
+  transform: rotate(95deg);
+}
+
+.spoke-21 {
+  transform: rotate(100deg);
+}
+
+.spoke-22 {
+  transform: rotate(105deg);
+}
+
+.spoke-23 {
+  transform: rotate(110deg);
+}
+
+.spoke-24 {
+  transform: rotate(115deg);
+}
+
+.spoke-25 {
+  transform: rotate(120deg);
+}
+
+.spoke-26 {
+  transform: rotate(125deg);
+}
+
+.spoke-27 {
+  transform: rotate(130deg);
+}
+
+.spoke-28 {
+  transform: rotate(135deg);
+}
+
+.spoke-29 {
+  transform: rotate(140deg);
+}
+
+.spoke-30 {
+  transform: rotate(145deg);
+}
+
+.spoke-31 {
+  transform: rotate(150deg);
+}
+
+.spoke-32 {
+  transform: rotate(155deg);
+}
+
+.spoke-33 {
+  transform: rotate(160deg);
+}
+
+.spoke-34 {
+  transform: rotate(165deg);
+}
+
+.spoke-35 {
+  transform: rotate(170deg);
+}
+
+.spoke-36 {
+  transform: rotate(175deg);
+}
+
+.spoke-37 {
+  transform: rotate(180deg);
+}
+
+.spoke-38 {
+  transform: rotate(185deg);
+}
+
+.spoke-39 {
+  transform: rotate(190deg);
+}
+
+.spoke-40 {
+  transform: rotate(195deg);
+}
+
+.spoke-41 {
+  transform: rotate(200deg);
+}
+
+.spoke-42 {
+  transform: rotate(205deg);
+}
+
+.spoke-43 {
+  transform: rotate(210deg);
+}
+
+.spoke-44 {
+  transform: rotate(215deg);
+}
+
+.spoke-45 {
+  transform: rotate(220deg);
+}
+
+.spoke-46 {
+  transform: rotate(225deg);
+}
+
+.spoke-47 {
+  transform: rotate(230deg);
+}
+
+.spoke-48 {
+  transform: rotate(235deg);
+}
+
+.spoke-49 {
+  transform: rotate(240deg);
+}
+
+.spoke-50 {
+  transform: rotate(245deg);
+}
+
+.spoke-51 {
+  transform: rotate(250deg);
+}
+
+.spoke-52 {
+  transform: rotate(255deg);
+}
+
+.spoke-53 {
+  transform: rotate(260deg);
+}
+
+/* ... and so on, up to 180 degrees or more ... */
+
+.flex {
+  display: flex;
+  gap: 20px;
+}
+
+.project {
+  height: 110px;
+  text-align: center;
+  width: 150px;
+  background-color: gray;
+}
+
+.icons>h1 {
+  text-align: center;
+  /* padding-left: 465px; */
+  color: white;
+}
+
+.right {
+  font-size: 40px;
+  margin-top: 5px;
+  margin-left: 10px;
+  color: white;
+}
+
+.right:hover {
+  transform: rotate(60deg);
+  animation-name: bounce;
+}
+
+
+/* Skills Page CSS */
+
+
+/* --- 1. Variables and Overall Layout --- */
+:root {
+  --size: 250px;
+  --thickness: 15px;
+  --track-color: #333;
+  --html-c: #ff9800;
+  /* Orange */
+  --css-c: #00ceff;
+  /* Blue */
+  --java-c: #a020f0;
+  /* Purple */
+  --sass-c: #7a3d0b;
+  --sql-c: #207424;
+  --anim-speed: 0.8s;
+}
+
+/* body { background: black; color: white; font-family: sans-serif; }  */
+
+.chart-wrapper {
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  margin: 10px;
+  width: 500px;
+  /* Space for chart and labels */
+}
+
+.skill-chart-simple {
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  transform: rotate(-90deg);
+  /* Start at the top */
+  cursor: pointer;
+}
+
+/* --- 2. Ring Structure --- */
+
+.ring-track,
+.arc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.ring-track {
+  background: var(--track-color);
+  /* Full grey track */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.inner-hole {
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  background: black;
+  /* Your inner background color */
+}
+
+.arc {
+  opacity: 0;
+  /* Hidden by default */
+  transition: opacity var(--anim-speed) ease-in-out;
+}
+
+/* --- 3. Defining Segments with Conic Gradient --- */
+
+/* JAVA (80%): 96 deg. Starts at 0, ends at 96 deg. */
+.java-arc {
+  background: conic-gradient(var(--java-c) 0deg 96deg,
+      transparent 96deg 360deg);
+}
+
+/* HTML (85%): 102 deg. Starts at 96 deg, ends at 198 deg (96 + 102). */
+.html-arc {
+  background: conic-gradient(transparent 0deg 96deg,
+      /* Gap for Java arc */
+      var(--html-c) 96deg 198deg,
+      transparent 198deg 360deg);
+}
+
+/* CSS (85%): 102 deg. Starts at 198 deg, ends at 300 deg (198 + 102). */
+.css-arc {
+  background: conic-gradient(transparent 0deg 198deg,
+      /* Gap for Java and HTML arcs */
+      var(--css-c) 198deg 300deg,
+      transparent 300deg 360deg
+      /* Remaining empty space (60 degrees) */
+    );
+}
+
+.sass-arc {
+  background: conic-gradient(transparent 0deg 300deg,
+      /* Transparent gap for other skills */
+      var(--sass-c) 300deg 360deg,
+      /* Sass arc fills the remaining 60 degrees */
+      transparent 360deg 360deg);
+}
+
+.sql-arc {
+  background: conic-gradient(transparent 0deg 250deg,
+      /* Gap for Java and HTML arcs */
+      var(--sql-c) 190deg 300deg,
+      transparent 300deg 360deg
+      /* Remaining empty space (60 degrees) */
+    );
+}
+
+/* --- 4. Hover Animation and Labels --- */
+
+/* Reveal Arcs on Hover */
+.skill-chart-simple:hover .arc {
+  opacity: 1;
+}
+
+/* Label Styling (Matching the video's side-by-side layout) */
+.skill-labels {
+  margin-left: 50px;
+}
+
+.skill-item {
+  font-size: 1.2em;
+  padding: 10px 0;
+  opacity: 0.5;
+  /* Subtle by default */
+  transition: opacity var(--anim-speed);
+}
+
+.skill-item span {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.skill-chart-simple:hover+.skill-labels .skill-item {
+  opacity: 1;
+}
+
+/* --- New Variable and Arc Definition --- */
+
+/* --- New Arc for Sass (40% = 144 deg) --- */
+/* Define a new section of the ring, e.g., from 300 deg to 360 deg is empty, 
+       so we can place the Sass arc there (from 300 to 300 + 144 = 444, which wraps to 84 deg) 
+       To keep it simple, we'll just put it in the remaining 60 degree empty space (300 to 360) */
+
+
+/* Note: Since 40% (144 deg) is bigger than the remaining 60 deg, 
+       it will only fill the available space (300 to 360) unless we rework all arcs. 
+       For simplicity, we'll let it fill 60 degrees. */
+
+/* CSS for Text Label */
+
+/* The CSS for the .arc opacity transition remains, but we remove the 
+   .skill-chart-simple:hover .arc { opacity: 1; } rule. 
+   Opacity will now be controlled by JavaScript. */
+
+.html-label {
+  color: var(--html-c);
+}
+
+.css-label {
+  color: var(--css-c);
+}
+
+.java-label {
+  color: var(--java-c);
+}
+
+.sass-label {
+  color: var(--sass-c);
+}
+
+.sql-label {
+  color: var(--sql-c);
+}
+
+.overall {
+  display: flex;
+  gap: 60px;
+  margin-top: 100px;
+}
+
+.html>h1 span {
+  background-color: orange;
+  color: orange;
+  font-size: 30px;
+  border-radius: 50px;
+}
+
+.css>h1 span {
+  background-color: royalblue;
+  color: royalblue;
+  font-size: 30px;
+  border-radius: 50px;
+}
+
+
+.java>h1 span {
+  background-color: #a020f0;
+  color: #a020f0;
+  font-size: 30px;
+  border-radius: 50px;
+}
+
+
+.js>h1 span {
+  background-color: #7a3d0b;
+  color: #7a3d0b;
+  font-size: 30px;
+  border-radius: 50px;
+}
+
+.sql>h1 span {
+  background-color: #207424;
+  color: #207424;
+  font-size: 30px;
+  border-radius: 50px;
+}
+
+/* Project Page CSS */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(7, 7, 25);
+  font-family: "Poppins", sans-serif;
+}
+
+.display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.display>h1 {
+  color: white;
+  text-align: center;
+  font-size: 2.5rem;
+}
+
+.right {
+  font-size: 40px;
+  margin-left: 10px;
+  color: white;
+  transition: transform 0.5s ease;
+}
+
+.right:hover {
+  transform: rotate(60deg);
+}
+
+.head>h1 {
+  margin-top: 30px;
+  font-weight: bolder;
+  font-size: 80px;
+  color: white;
+  text-align: center;
+  border: 2px solid white;
+  padding: 10px;
+}
+
+.head>h1 span {
+  color: gray;
+}
+
+.photos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.photo-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.photo-item img {
+  display: block;
+  width: 200px;
+  height: 320px;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.photo-item:hover img {
+  transform: scale(1.05);
+  opacity: 0.6;
+}
+
+/* Fade + Slide Up Animation */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.photo-item p {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: auto;
+  text-align: center;
+  color: white;
+  font-size: 1.5rem;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  /* pointer-events: none; */
+}
+
+.photo-item:hover p {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* Responsive */
+@media only screen and (max-width: 600px) {
+  .head>h1 {
+    font-size: 40px;
+  }
+
+  .display>h1 {
+    font-size: 1.8rem;
+  }
+
+  .right {
+    font-size: 30px;
+  }
+
+  .photo-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .photos {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .photo-item p {
+    font-size: 1.2rem;
+  }
+}
+
+
+
+/* Education CSS */
+
+
+:root {
+  --dark-background: #000;
+  --card-background: #1a1a1a;
+  --text-color: #fff;
+  --accent-color: #fff;
+  --percentage-fill: #fff;
+}
+
+
+/* Base Styles */
+body {
+  background-color: var(--dark-background);
+  color: var(--text-color);
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Header/Title Styles */
+.header {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.header::after {
+  margin-left: 10px;
+  font-size: 3rem;
+  vertical-align: middle;
+}
+
+/* Layout Container */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+/* Card Styles */
+.card {
+  /* Gradient for the card background */
+  background: linear-gradient(to top, #333 0%, #1a1a1a 100%);
+  border-radius: 25px;
+  /* padding: 25px; */
+  width: 300px;
+  min-height: 450px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  clip-path: polygon(34% 45% 42% at 51% 28%);
+  text-align: center;
+  position: relative;
+  /* This overflow hide is key to prevent the bottom curve from creating scrollbars */
+  overflow: hidden;
+}
+
+/* Pseudo-element for the distinctive rounded bottom curve */
+.card::before {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  /* Adjust to control the depth of the curve */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 120px;
+  background-color: var(--dark-background);
+  /* Creates the rounded, cutout look */
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  z-index: 0;
+}
+
+.card-content {
+  flex-grow: 1;
+  z-index: 1;
+  /* Keep content above the pseudo-element curve */
+}
+
+.description {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  padding: 25px;
+  text-align: center;
+  font-weight: 300;
+}
+
+/* Progress Circle Container */
+.progress-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 20px auto;
+}
+
+/* The actual ring with the conic-gradient fill */
+.outer-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 8px #000;
+  transform: rotate(-90deg);
+  /* Start the circle from the top */
+  /* This will be overwritten by the specific percentage classes below */
+  background: conic-gradient(var(--percentage-fill) 0deg, #333 0deg);
+}
+
+/* Inner circle to mask the center of the ring */
+.inner-circle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: 10px;
+  left: 10px;
+  background-color: #000;
+  border-radius: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(360deg);
+  /* Rotate back the percentage text */
+}
+
+.percentage {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.level {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 700;
+  /* padding-top: 50px; */
+  margin-top: 20px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 10;
+  /* Ensures text is always visible over the curve */
+}
+
+/* --- Percentage Specific Styles (3.6 degrees per percentage point) --- */
+.p60 .outer-circle {
+  --degree: calc(60 * 3.6deg);
+  background: conic-gradient(var(--percentage-fill) var(--degree), #333 var(--degree));
+}
+
+.p70 .outer-circle {
+  --degree: calc(70 * 3.6deg);
+  background: conic-gradient(var(--percentage-fill) var(--degree), #333 var(--degree));
+}
+
+.p85 .outer-circle {
+  --degree: calc(85 * 3.6deg);
+  background: conic-gradient(var(--percentage-fill) var(--degree), #333 var(--degree));
+}
+
+
+/* Contact Page CSS */
+
+:root {
+  --bg-color: #000;
+  --container-bg: linear-gradient(135deg, rgba(0, 128, 128, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+  --border-color: #00FFFF;
+  /* Bright cyan for the border */
+  --text-color: #E0E0E0;
+  --placeholder-color: #A0A0A0;
+  --input-bg: #1a1a1a;
+  --input-border: #333;
+  --send-button-bg: #007BFF;
+  /* A default blue for the send button if not gradient */
+  --send-button-gradient: linear-gradient(90deg, #00C0FF 0%, #00FF99 100%);
+}
+
+.contact-container {
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  width: 800px;
+  height: 300px;
+  padding: 40px;
+  margin: auto;
+  /* margin-top: 90px; */
+  margin-top: 20px;
+  margin-bottom: 40px;
+  position: relative;
+  /* --- CLIP-PATH FOR THE ANGLED CONTAINER --- */
+  /* This creates the top-left and bottom-right angled cuts */
+  clip-path: polygon(0% 10%,
+      /* Top-left: Start 10% down */
+      15% 0%,
+      /* Top-left: Angle in from 10% right */
+      100% 0%,
+      /* Top-right: Straight across */
+      100% 95%,
+      /* Bottom-right: Straight down to 90% */
+      85% 100%,
+      /* Bottom-right: Angle in from 90% right */
+      0% 100%
+      /* Bottom-left: Straight across */
+    );
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+  /* Subtle glow */
+  /* filter: drop-shadow(0 0 1px var(--border-color)); */
+  border: 1px solid #00FFFF;
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-color);
+}
+
+.contact-description {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 90%;
+  /* Keep description from being too wide */
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  /* Stretch items to fill height if content differs */
+}
+
+.form-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 15px 20px;
+  color: var(--text-color);
+  font-size: 1rem;
+  border-radius: 5px;
+  /* Slight roundness for inputs */
+  outline: none;
+  flex-grow: 1;
+  /* Allows inputs to take available space */
+}
+
+.form-input::placeholder {
+  color: var(--placeholder-color);
+  opacity: 0.8;
+  /* Slightly transparent placeholder */
+}
+
+.form-input:focus {
+  border-color: var(--border-color);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.email-input {
+  flex-basis: 40%;
+  /* Give email input a defined base width */
+  max-width: 250px;
+  /* Optional: cap its max width */
+}
+
+.message-group {
+  display: flex;
+  flex-grow: 1;
+  /* Allows message group to take remaining space */
+  border: 1px solid var(--input-border);
+  /* Border around the group */
+  border-radius: 5px;
+  background-color: var(--input-bg);
+}
+
+.message-input {
+  border: none;
+  /* Remove individual border as group has one */
+  background: none;
+  /* Transparent background */
+  padding: 15px 20px;
+  flex-grow: 1;
+  font-size: 1rem;
+  color: var(--text-color);
+  outline: none;
+}
+
+.message-input::placeholder {
+  color: var(--placeholder-color);
+  opacity: 0.8;
+}
+
+
+.send-button {
+  background: var(--send-button-gradient);
+  border: none;
+  border-radius: 0 5px 5px 0;
+  /* Only round right corners */
+  padding: 0 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  /* Ensure button has some width */
+  transition: background-color 0.3s ease;
+}
+
+.send-button:hover {
+  filter: brightness(1.2);
+  /* Slightly brighten on hover */
+}
+
+.send-icon {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+  /* Subtle glow for the icon */
+}
+
+
+.foot {
+  background-color: rgb(10, 10, 15);
+  padding: 40px 50px;
+  width: 100%;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.heads {
+  display: flex;
+}
+
+.heads-1 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 80px;
+  /* reduced for better responsiveness */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-left,
+.footer-middle,
+.footer-right {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Footer Left */
+.footer-left h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.footer-left h2 span,
+.footer-left .highlight {
+  color: #3ac8ff;
+}
+
+.footer-left p {
+  line-height: 1.8;
+  font-size: 16px;
+  color: #ddd;
+}
+
+/* Footer Middle */
+.footer-middle>p {
+  margin: 0;
+  padding: 5px 0;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer-middle>p:hover {
+  color: #3ac8ff;
+}
+
+/* Footer Right (Contact) */
+.icon1 {
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+  gap: 15px;
+}
+
+.icon1>p {
+  padding-top: 5px;
+  color: #ccc;
+}
+
+.icon1 i {
+  font-size: 28px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.icon1:hover i {
+  color: #3ac8ff;
+  transform: scale(1.2);
+}
+
+
+
+/* footer responsive */
+@media (max-width: 1024px) {
+  .heads-1 {
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-left h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heads-1 {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer-left,
+  .footer-middle,
+  .footer-right {
+    min-width: 100%;
+  }
+
+  .icon1 {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .foot {
+    padding: 25px 20px;
+    margin-left: 0px;
+  }
+
+
+  .footer-left img {
+    margin: 0px;
+    margin-left: -30px;
+  }
+
+
+
+  .footer-left h2 {
+    font-size: 24px;
+  }
+
+  .footer-left p,
+  .footer-middle p,
+  .icon1 p {
+    font-size: 14px;
+  }
+
+  .icon1 i {
+    font-size: 24px;
+  }
+}
+
+
+/* .foot{
+    background-color:rgb(10, 10, 15);
+    padding: 20px 50px;
+    width: 1400px;
+
+}
+
+.heads{
+    display: flex;
+}
+
+.heads-1{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 200px;
+}
+
+.footer-middle>p{
+    margin: 0px;
+    padding: 5px;
+}
+
+.footer-left, .footer-middle, .footer-right{
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-left h2 {
+  font-size: 36px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+
+.icon1{
+  display: flex;
+  padding: 3px;
+  gap: 15px;
+}
+
+.icon1>p{
+  padding-top: 5px;
+} */
+
+.you {
+  font-size: 30px;
+}
+
+.ins {
+  font-size: 30px;
+}
+
+.git {
+  font-size: 30px;
+}
+
+.face {
+  font-size: 30px;
+}
+
+
+/* Home page Responsive */
+
+
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 1000px) {
+  .container {
+    gap: 20px;
+  }
+
+  .card {
+    width: 45%;
+    /* Two cards per row */
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 700px) {
+  .card {
+    width: 80%;
+    /* Single column view */
+    margin-bottom: 40px;
+  }
+}
+
+/* ======= RESPONSIVE STYLES ======= */
+
+@media (max-width: 1240px) {
+  .container-fluid h1 {
+    font-size: 70px;
+    left: 160px;
+    top: 150px;
+  }
+
+  .container-fluid h3 {
+    font-size: 40px;
+    left: 330px;
+    top: 250px;
+  }
+
+
+  .custom-navbar {
+    /* width: 80%; */
+    left: 55%;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    top: 10px;
+    /* height: 0px; */
+    padding: 10px;
+  }
+}
+
+@media (max-width: 992px) {
+  .container-fluid h1 {
+    font-size: 70px;
+    left: 40px;
+    top: 150px;
+  }
+
+  .container-fluid h3 {
+    font-size: 40px;
+    left: 180px;
+    top: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-navbar {
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    top: 10px;
+    /* height: 0px; */
+    padding: 10px;
+  }
+
+  .container-fluid h1 {
+    font-size: 45px;
+    left: 130px;
+    top: 200px;
+  }
+
+  .container-fluid h3 {
+    font-size: 28px;
+    left: 220px;
+    top: 270px;
+  }
+
+  .container-fluid p {
+    font-size: 15px;
+    left: 195px;
+    top: 325px;
+  }
+
+  .social-sidebar {
+    top: 65%;
+    /* flex-direction: column; */
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+  }
+
+  .button {
+    left: 330px;
+  }
+
+  .social-sidebar a {
+    width: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container-fluid h1 {
+    font-size: 20px;
+    top: 120px;
+    left: 50px;
+  }
+
+  .container-fluid h3 {
+    font-size: 22px;
+    top: 170px;
+    left: 40px;
+  }
+
+  .container-fluid p {
+    font-size: 15px;
+    left: 85px;
+    top: 215px;
+  }
+
+  video {
+    height: 505px;
+  }
+
+  .social-sidebar {
+    clip-path: none;
+    background: none;
+  }
+
+  .instagram {
+    border: 2px solid gray;
+    background-color: gray;
+    padding: 10px;
+    font-size: 30px;
+    padding-bottom: 5px;
+    border-radius: 50%;
+  }
+
+  .facebook {
+    border: 2px solid gray;
+    background-color: gray;
+    padding: 15px;
+    padding-bottom: 0px;
+    font-size: 30px;
+    border-radius: 50%;
+  }
+
+  .youtube {
+    border: 2px solid gray;
+    background-color: gray;
+    padding: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    font-size: 30px;
+    border-radius: 50%;
+  }
+
+  .github {
+    border: 2px solid gray;
+    background-color: gray;
+    padding-bottom: 2px;
+    padding: 10px;
+    font-size: 30px;
+    border-radius: 50%;
+  }
+
+  /* .social-sidebar {
+    top: 85%;
+    flex-direction: row;
+    height: 70px;
+    width: 270px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+  } */
+
+  .social-sidebar {
+    /* Existing positioning code */
+    top: 85%;
+    flex-direction: row;
+    height: 10px;
+    width: 270px;
+    left: 50%;
+    margin-top: 20px;
+    transform: translateX(-50%);
+  }
+
+  .button {
+    /* bottom: 90px; */
+    top: 395px;
+    left: 115px;
+    padding: 0px;
+    width: 30%;
+  }
+
+}
+
+/* @media only screen and (min-width:300px) and (max-width:600px) {
+
+    .profile {
+        flex-direction: column;
+    }
+
+    .about>h1 {
+        padding-left: 80px;
+    }
+
+    .ani{
+    display: unset;
+}
+
+    .image {
+        width: 100%;
+        margin: 0px;
+        padding-left: 0px;
+    }
+
+    .image>img {
+        width: 100%;
+        margin-left: 0px;
+    }
+} */
+
+
+
+/* About Responsive */
+
+@media only screen and (min-width: 300px) and (max-width: 600px) {
+  .profile {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .about>h1 {
+    padding-left: 0;
+    /* center alignment on small screens */
+    text-align: center;
+  }
+
+  .ani {
+    display: unset;
+    text-align: center;
+  }
+
+  .ani>h1 {
+    font-size: 24px;
+  }
+
+  .ani>img {
+    width: 70px;
+    height: 70px;
+    margin-top: 10px;
+  }
+
+  .image {
+    width: 100%;
+    margin: 0;
+    padding-left: 0;
+  }
+
+  .image>img {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .about-me {
+    width: 90%;
+  }
+
+  .about-me>p {
+    font-size: 14px;
+  }
+
+  marquee>h1 {
+    font-size: 50px;
+  }
+
+  .right {
+    font-size: 28px;
+  }
+
+  .project {
+    width: 120px;
+    height: 90px;
+  }
+}
+
+/* 🧩 Tablets (601px–900px) */
+@media only screen and (min-width: 601px) and (max-width: 900px) {
+  marquee>h1 {
+    font-size: 50px;
+  }
+
+  .profile {
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .image {
+    width: 45%;
+  }
+
+  .image>img {
+    margin-left: 15px;
+  }
+
+  marquee>h1 {
+    font-size: 80px;
+    margin-top: 30px;
+  }
+
+  .ani>h1 {
+    font-size: 32px;
+  }
+
+  .project {
+    width: 130px;
+  }
+}
+
+
+
+/* Skill Responsive */
+
+@media only screen and (min-width:300px) and (max-width:600px) {
+  .overall {
+    display: unset;
+  }
+
+  .chart-wrapper {
+    display: unset;
+  }
+
+}
+
+
+@media only screen and (min-width:600px) and (max-width:900px) {
+
+  .icons>h1 {
+    text-align: center;
+  }
+
+  .ring-track,
+  .arc {
+    margin-top: 220px;
+  }
+
+  .overall {
+    flex-direction: column;
+  }
+
+  .skill-labels {
+    text-align: center;
+    padding-left: 140px;
+  }
+
+  .chart-wrapper {
+    flex-direction: column;
+  }
+
+}
+
+
+/* Contact Responsive */
+
+
+@media (max-width: 850px) {
+  .contact-container {
+    width: 90%;
+    padding: 30px;
+    height: 360px;
+    width: 100%;
+  }
+
+  .contact-title {
+    font-size: 2rem;
+  }
+}
+
+
+/* Project Responsive */
+@media only screen and (min-width: 300px) and (max-width: 600px) {
+  .display {
+    align-items: center;
+    text-align: center;
+  }
+
+  .display>h1 {
+    padding-left: 0;
+    font-size: 30px;
+  }
+
+  .right {
+    font-size: 25px;
+    margin: 10px 0;
+  }
+
+  .head>h1 {
+    font-size: 40px;
+    padding: 8px;
+    border-width: 1px;
+  }
+
+  .photos {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .photos>img {
+    width: 80%;
+    height: auto;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .content>p {
+    padding-left: 0;
+    font-size: 16px;
+  }
+}
+
+/* 💻 Tablets (601px–900px) */
+@media only screen and (min-width: 601px) and (max-width: 900px) {
+  .display>h1 {
+    font-size: 40px;
+    padding-left: 0;
+  }
+
+  .head>h1 {
+    font-size: 70px;
+  }
+
+  .photos {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .photos>img {
+    width: 45%;
+    height: auto;
+  }
+
+  .content {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .content>p {
+    padding-left: 0;
+    font-size: 18px;
+  }
+}
+
+/* 🖥️ Medium Laptops (901px–1200px) */
+@media only screen and (min-width: 901px) and (max-width: 1200px) {
+  .display>h1 {
+    font-size: 45px;
+  }
+
+  .head>h1 {
+    font-size: 85px;
+  }
+
+  .photos {
+    gap: 20px;
+  }
+
+  .photos>img {
+    width: 180px;
+    height: 280px;
+  }
+
+  .content {
+    gap: 60px;
+  }
+}
+
+/* 🧩 Large Screens (1201px+) */
+@media only screen and (min-width: 1201px) {
+  .display>h1 {
+    font-size: 50px;
+  }
+
+  .head>h1 {
+    font-size: 100px;
+  }
+
+  .photos>img {
+    width: 200px;
+    height: 320px;
+  }
+}
+
+
+
+/* Contact Page Responsive */
+
+@media (max-width: 600px) {
+  .form-group {
+    flex-direction: column;
+    /* Stack inputs vertically */
+    gap: 15px;
+  }
+
+  .email-input,
+  .message-group {
+    width: 100%;
+    max-width: none;
+    /* Remove max-width on smaller screens */
+  }
+
+  .send-button {
+    border-radius: 5px;
+    /* Round all corners when stacked */
+    padding: 12px 20px;
+    /* Adjust padding */
+  }
+
+  .message-group {
+    border-radius: 5px;
+    /* Ensure the message group also has fully rounded corners */
+  }
+
+  .heads-1 {
+    display: unset;
+  }
+}
+
+@media (max-width: 400px) {
+  .contact-container {
+    padding: 20px;
+  }
+
+  .contact-title {
+    font-size: 1.8rem;
+  }
+
+  .contact-description {
+    font-size: 0.9rem;
+  }
+
+  .form-input {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+
+  .send-button {
+    padding: 10px 15px;
+  }
+
+  .send-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
